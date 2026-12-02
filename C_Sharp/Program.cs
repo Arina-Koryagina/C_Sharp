@@ -1,22 +1,223 @@
 ﻿using System;
 using System.Threading;
 using System.Text;
+using System.Collections.Concurrent;
 
 namespace C_Sharp
 {
     internal class Program
     {
-        static void Run(string[] args)
+        static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding = Encoding.UTF8;
             Console.Title = "C#";
 
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.BackgroundColor = ConsoleColor.Blue;
+            //Console.ForegroundColor = ConsoleColor.Yellow;
+            //Console.BackgroundColor = ConsoleColor.Blue;
             //Console.SetWindowSize(30, 15);
             //Console.SetBufferSize(30, 15);
             Console.Clear();
+            Random rnd = new Random();
+
+
+            /// 02/12/2026
+
+            string s = Console.ReadLine();
+            var t = s.Split(new char[] { ' ', '.', ',', '?', '!', ':', ';', '-'}, StringSplitOptions.RemoveEmptyEntries);
+            Console.WriteLine($"Word count: {t.Length}");
+
+
+
+            //string s = "mama papa baba";
+
+            //var t = s.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            //foreach (var item in t)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //s += " mama";
+            //Console.WriteLine(s);
+
+            //Console.WriteLine(s.PadLeft(10, '.'));
+            //Console.WriteLine(s.PadRight(10, '.'));
+            //Console.WriteLine($"{s:10}");
+
+            //Console.Write("Row: ");
+            //int row = int.Parse(Console.ReadLine());
+            //Console.Write("Col: ");
+            //int col = int.Parse(Console.ReadLine());
+            //int[,] arr = new int[row, col];
+
+            //Console.WriteLine("Arr: ");
+            //for (int i = 0; i < row; i++)
+            //{
+            //    for (int j = 0; j < col; j++)
+            //    {
+            //        arr[i, j] = rnd.Next(1, 10);
+            //        Console.Write(arr[i,j] + " ");
+            //    }
+            //    Console.WriteLine();
+            //}
+
+            //int min = arr[0, 0], max = arr[0, 0];
+            //foreach (var item in arr)
+            //{
+            //    min = item < min ? item : min;
+            //    max = item > max ? item : max;
+            //}
+            //Console.WriteLine($"Min: {min}\nMax: {max}");
+            //for (int i = 0; i < row; i++)
+            //{
+            //    for (int j = 1; j < col; j++)
+            //    {
+            //        if (arr[i, j] > max)
+            //        {
+            //            max = arr[i, j];
+            //        }
+            //        else if (arr[i, j] < min)
+            //        {
+            //            min = arr[i, j];
+            //        }
+            //    }
+            //}
+
+
+
+
+
+            //Console.Write("M: ");
+            //int M = int.Parse(Console.ReadLine());
+            //Console.Write("N: ");
+            //int N = int.Parse(Console.ReadLine());
+
+
+            //int[] m = new int[M];
+            //for (int i = 0; i < M; i++) {
+            //    m[i] = rnd.Next(1, 10);
+            //}
+            //Console.Write("\nM: ");
+            //foreach (int i in m) {
+            //    Console.Write(i + " ");
+            //}
+
+            //int[] n = new int[N];
+            //for (int i = 0; i < N; i++) {
+            //    n[i] = rnd.Next(1, 10);
+            //}
+            //Console.Write("\nN: ");
+            //foreach (int i in n) {
+            //    Console.Write(i + " ");
+            //}
+
+            //int[] arr = new int[M + N];
+            //int k = 0;
+            //for (int i = 0; i < M; i++)
+            //{
+            //    if (n.Contains(m[i]) && !arr.Contains(m[i]))
+            //    {
+            //        arr[k++] = m[i];
+            //    }
+            //}
+            //Console.Write("\narr: ");
+            //for (int i = 0; i < k; i++)
+            //{
+            //    Console.Write(arr[i] + " ");
+            //}
+
+            //int[] arr = new int[10];
+            //for (int i = 0; i < arr.Length; i++)
+            //{
+            //    arr[i] = rnd.Next(10);
+            //}
+
+            ////int[] arr = new int[] { 1, 2, 3, 4, 5, 5, 2, 4 };
+
+            //foreach (var item in arr)
+            //{
+            //    Console.Write(item + " ");
+            //}
+            //Console.WriteLine();
+
+            //int[] unique = new int[arr.Length];
+            //int even = 0, n = 0;
+            //for (int i = 0; i < arr.Length; i++)
+            //{
+            //    if (arr[i] % 2 == 0)
+            //    {
+            //        even++;
+            //    }
+            //    if (!unique.Contains(arr[i]))
+            //    {
+            //        unique[n++] = arr[i];
+            //    }
+            //}
+
+            //Console.WriteLine($"Even count: {even}\nOdd count: {arr.Length - even}\nUnique: {n}");
+
+            //var s = arr.Distinct().ToArray().Length;
+            //Console.WriteLine(s);
+
+            //int[] arr1 = new int[] { 1, 2, 3, 4, 5 };
+            //int[] arr2 = { 1, 2, 3, 4, 5 };
+
+            //arr1[2] = 99;
+            //Console.WriteLine(arr1[2]);
+
+            //object[] arr4 = { 12, 12.34, "mama", true };
+
+            //for (int i = 0; i < arr1.Length; i++)
+            //{
+            //    arr1[i] *= 2;
+            //    Console.Write(arr1[i] + " ");
+            //}
+            //Console.WriteLine();
+
+            //foreach (int item in arr1)
+            //{
+            //    //item *= 2;
+            //    Console.Write(item + " ");
+            //}
+            //Console.WriteLine();
+
+            //int[,] arr4 = new int[2, 3] { { 1, 2, 3 }, { 4, 5, 6 } };
+            //Console.WriteLine(arr4.Rank);
+            //Console.WriteLine(arr4.GetLength(0));
+            //Console.WriteLine(arr4.GetLength(1));
+
+            //for (int i = 0; i < arr4.GetLength(0); i++)
+            //{
+            //    for (int j = 0; j < arr4.GetLength(1); j++)
+            //    {
+            //        Console.Write(arr4[i,j] + " ");
+            //    }
+            //    Console.WriteLine();
+            //}
+
+
+            //int[][] arr5 = new int[3][];
+            //arr5[0] = new int[] { 1, 2, 3 };
+            //arr5[1] = new int[] { 1, 2, 3, 4, 5, 6, 7 };
+            //arr5[2] = new int[] { 1, 2 };
+
+            //for (int i = 0; i < arr5.GetLength(0); i++)
+            //{
+            //    foreach (var item in arr5[i])
+            //    {
+            //        Console.Write(item + " ");
+            //    }
+
+            //    //for (int j = 0; j < arr5[i].GetLength(0); j++)
+            //    //{
+            //    //    Console.Write(arr5[i][j] + " ");
+            //    //}
+
+            //    Console.WriteLine();
+            //}
+
+
+            /// 30/12/2026
 
             //int a = 2;
             //Int32 b = 3;
@@ -115,18 +316,18 @@ namespace C_Sharp
             //}
             //Console.WriteLine($"Sum: {sum}\nProd: {prod}\nMin: {min}\nMax: {max}");
 
-            int a = int.Parse(Console.ReadLine());
-            int b = int.Parse(Console.ReadLine());
-            for (int i = a; i <= b; i++)
-            {
-                for (int j = 0; j < i; j++)
-                {
-                    Console.Write($"{i} ");
-                }
-                Console.Write("\n");
-            }
+            //int a = int.Parse(Console.ReadLine());
+            //int b = int.Parse(Console.ReadLine());
+            //for (int i = a; i <= b; i++)
+            //{
+            //    for (int j = 0; j < i; j++)
+            //    {
+            //        Console.Write($"{i} ");
+            //    }
+            //    Console.Write("\n");
+            //}
 
-            Console.Read();
+            //Console.Read();
         }
     }
     class Song
