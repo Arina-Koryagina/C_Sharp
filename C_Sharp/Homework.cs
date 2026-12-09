@@ -2,7 +2,7 @@
 {
     internal class Homework
     {
-        static void Main()
+        static void HW()
         {
             //  I
             Console.WriteLine("\tI");

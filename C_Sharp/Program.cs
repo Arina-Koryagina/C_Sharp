@@ -7,10 +7,55 @@ namespace C_Sharp
 {
     internal class Program
     {
+        static void MyFunc(ref int[] arr, ref int a, out int b)
+        {
+            Console.WriteLine("In Func");
+            Console.WriteLine(arr[0]);
+            Console.WriteLine(a);
+            //arr[0] = 1000;
+            arr = new int[] { 7, 87, 98, 9, 0, 9, 8 };
+            a = 999;
+            Console.WriteLine("--------");
+            Console.WriteLine(arr[0]);
+            Console.WriteLine(a);
+
+            b = 555;
+        }
+
+        static int GetSum(params int[] arr)
+        {
+            int s = 0;
+            for (int i = 0; i < arr.Length; i++)
+            {
+                s += arr[i];
+            }
+
+            return s;
+        }
+
+        static void F1()
+        {
+            F2();
+        }
+
+        static void F2()
+        {
+            try
+            {
+                int a = Convert.ToInt32(Console.ReadLine());
+                int b = Convert.ToInt32(Console.ReadLine());
+                Console.WriteLine(a / b);
+            }
+            catch (Exception ex)
+            {
+                throw new DivideByZeroException("Div by zero is not allowed", ex);
+            }
+        }
+
         static void Main(string[] args)
         {
             Console.OutputEncoding = Encoding.UTF8;
-            Console.InputEncoding = Encoding.UTF8;
+            Console.InputEncoding  = Encoding.UTF8;
             Console.Title = "C#";
 
             //Console.ForegroundColor = ConsoleColor.Yellow;
@@ -20,12 +65,119 @@ namespace C_Sharp
             Console.Clear();
             Random rnd = new Random();
 
+            //// 09/12/2026
+
+            Worker reg = new Worker {
+                Name = "Reginald",
+                Salary = Tuple.Create(2521.7, Worker.NoteType.Fixed) };
+            Console.WriteLine(reg.Salary.Item1 + " " + reg.Salary.Item2);
+            reg.Salary = Tuple.Create(reg.Salary.Item1, Worker.NoteType.WithBonus);
+            Console.WriteLine(reg.Salary.Item1 + " " + reg.Salary.Item2);
+            //try
+            //{
+            //    string oper = Console.ReadLine().Replace(" ", "");
+            //    if (!char.IsDigit(oper[0]))
+            //    {
+            //        throw new FormatException("Invalid expression");
+            //    }
+
+            //    int ans = 0, i = 0;
+            //    while (i < oper.Length && char.IsDigit(oper[i]))
+            //    {
+            //        ans = ans * 10 + (oper[i++] - '0');
+            //    }
+
+            //    while (i < oper.Length)
+            //    {
+            //        if (oper[i++] != '*')
+            //        {
+            //            throw new FormatException("Invalid operator");
+            //        }
+            //        if (i >= oper.Length || !char.IsDigit(oper[i]))
+            //        {
+            //            throw new FormatException("Not a number");
+            //        }
+
+            //        int number = 0;
+            //        while (i < oper.Length && char.IsDigit(oper[i]))
+            //        {
+            //            number = number * 10 + (oper[i++] - '0');
+            //        }
+            //        ans *= number;
+            //    }
+            //    Console.WriteLine(ans);
+            //}
+            //catch (FormatException ex)
+            //{
+            //    Console.WriteLine(ex.Message);
+            //}
+            //catch (Exception ex)
+            //{
+            //    Console.WriteLine(ex.Message);
+            //}
+            //finally
+            //{
+            //    Console.WriteLine("Done");
+            //}
+
+            //try
+            //{
+            //    F1();
+            //}
+            //catch (DivideByZeroException ex)
+            //{
+            //    Console.WriteLine(ex.Message);
+            //}
+            //catch (Exception ex) when (ex is FormatException || ex is Exception)
+            //{
+            //    Console.WriteLine(ex.Message);
+            //}
+            //finally
+            //{
+            //    Console.WriteLine("Finally");
+            //}
+            //City city = new City();
+            //city.Population = 100;
+            //int a = city.Population;
+
+
+
+            //// 07/12/2026
+
+            //City Myko = new City("Mykolaiv", "Ukraine", 400000, "0512", "Inhul", "Central", "Korabel");
+            //Myko.Print();
+            //Console.WriteLine(Myko.GetCountry());
+            //Myko.Population = 450000;
+            //Console.WriteLine(Myko.Population);
+            //Myko.SetDistricts("Central", "Inhul");
+            //string[] distr = Myko.GetDistricts();
+            //foreach (string s in distr)
+            //{
+            //    Console.WriteLine(s);
+            //}
+
+            //int[] arr = { 1, 2, 3, 4, 5 };
+            //int a = 10;
+            //MyFunc(ref arr, ref a, out int b);
+            //Console.WriteLine(b);
+            //Console.WriteLine(GetSum(2,3,4));
+
+            //Tuple<int, int> t = new Tuple<int, int>(100, 200);
+            //(int t1, int t2) t = new Tuple<int, int>(100, 200);
+
+            //Point point = new Point(1, 2);
+            //point.Print();
+            //Student student = new Student();
+            //Student student1 = new Student("Gerard Way", new DateOnly(2000, 4, 7), "P53");
+
+            //Student.university = "IT STEP 2";
+            //Console.WriteLine(Student.country);
 
             /// 02/12/2026
 
-            string s = Console.ReadLine();
-            var t = s.Split(new char[] { ' ', '.', ',', '?', '!', ':', ';', '-'}, StringSplitOptions.RemoveEmptyEntries);
-            Console.WriteLine($"Word count: {t.Length}");
+            //string s = Console.ReadLine();
+            //var t = s.Split(new char[] { ' ', '.', ',', '?', '!', ':', ';', '-'}, StringSplitOptions.RemoveEmptyEntries);
+            //Console.WriteLine($"Word count: {t.Length}");
 
 
 
