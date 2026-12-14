@@ -2,6 +2,8 @@
 using System.Threading;
 using System.Text;
 using System.Collections.Concurrent;
+using System.Numerics;
+using System.Drawing;
 
 namespace C_Sharp
 {
@@ -65,14 +67,55 @@ namespace C_Sharp
             Console.Clear();
             Random rnd = new Random();
 
+            //// 14/12/2026
+
+            Apple a1 = new Apple { Color = "red", Weight = 10 };
+            Apple a2 = new Apple { Color = "green", Weight = 20 };
+            Kompot k = a1 + a2;
+            Apple a3 = new Apple { Color = "yellow", Weight = 15 };
+            k += a3;
+            k += new Ingridient { Name = "Sugar", Weight = 300 };
+            k += new Ingridient { Name = "Water", Weight = 1000 };
+            k.Print();
+
+            //Matrix m = new Matrix(3, 4);
+            //m.Input(1, 9);
+            //m.Print();
+            //int a = m[1, 2];
+
+            //Point p1 = new Point { X = 5, Y = 10 };
+            //Point p2 = -p1;
+            //p2.Print();
+
+            //p2++;
+            //++p2;
+
+            //p2.Print();
+
+            //Point p3 = p1 + p2;
+            //p3.Print();
+            //p3 = p1 + 10;
+            //p3 = 10 + p1;
+
+            //p2 += p1;
+
+            //if (p1 && p2) {}
+
+            //float f = p1;
+
+            //City city1 = new City { Code = "+44" };
+            //City city2 = city1;
+            //city2.Code = "0512";
+            //Console.WriteLine(city1.Code);
+
             //// 09/12/2026
 
-            Worker reg = new Worker {
-                Name = "Reginald",
-                Salary = Tuple.Create(2521.7, Worker.NoteType.Fixed) };
-            Console.WriteLine(reg.Salary.Item1 + " " + reg.Salary.Item2);
-            reg.Salary = Tuple.Create(reg.Salary.Item1, Worker.NoteType.WithBonus);
-            Console.WriteLine(reg.Salary.Item1 + " " + reg.Salary.Item2);
+            //Worker reg = new Worker {
+            //    Name = "Reginald",
+            //    Salary = Tuple.Create(2521.7, Worker.NoteType.Fixed) };
+            //Console.WriteLine(reg.Salary.Item1 + " " + reg.Salary.Item2);
+            //reg.Salary = Tuple.Create(reg.Salary.Item1, Worker.NoteType.WithBonus);
+            //Console.WriteLine(reg.Salary.Item1 + " " + reg.Salary.Item2);
             //try
             //{
             //    string oper = Console.ReadLine().Replace(" ", "");

@@ -25,7 +25,8 @@ namespace C_Sharp
             }
 		}
 		string code;
-		string[] districts;
+        public string Code { get; set; }
+        string[] districts;
 
         public string Name { get; set; }
 
@@ -116,7 +117,64 @@ namespace C_Sharp
 
 		public void Print()
 		{
-			Console.WriteLine($"({X}, {Y})");
+			Console.WriteLine($"({X}; {Y})");
+		}
+
+        public static Point operator -(Point p)
+        {
+			return p;
+		}
+
+        public static Point operator ++(Point p)
+        {
+			p.X++;
+			p.Y++;
+			return p;
+		}
+
+		public static Point operator +(Point p1, Point p2)
+		{
+			return new Point { X = p1.X + p2.X, Y = p1.Y + p2.Y };
+		}
+
+		public static Point operator +(Point p, int n)
+		{
+			return new Point { X = p.X + n, Y = p.Y + n };
+		}
+
+		public static Point operator +(int n, Point p)
+		{
+			return new Point { X = p.X + n, Y = p.Y + n };
+		}
+
+		public static bool operator ==(Point p1, Point p2)
+		{
+			return p1.X == p2.X && p1.Y == p2.Y;
+		}
+
+		public static bool operator !=(Point p1, Point p2)
+		{
+			return p1.X != p2.X && p1.Y != p2.Y;
+		}
+
+		public static bool operator true(Point p)
+		{
+			return p.X != 0 || p.Y != 0;
+		}
+
+		public static bool operator false(Point p)
+		{
+			return p.X == 0 && p.Y == 0;
+		}
+
+		public static Point operator &(Point p1, Point p2)
+		{
+			return new Point { X = 0, Y = 0 };
+		}
+
+		public static /*explicit*/ implicit operator float (Point p)
+		{
+			return (float)Math.Sqrt(Math.Pow(p.X, 2) + Math.Pow(p.Y, 2));
 		}
 	}
 }
