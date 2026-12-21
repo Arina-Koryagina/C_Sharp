@@ -4,6 +4,7 @@ using System.Text;
 using System.Collections.Concurrent;
 using System.Numerics;
 using System.Drawing;
+using System.Collections.Immutable;
 
 namespace C_Sharp
 {
@@ -67,8 +68,42 @@ namespace C_Sharp
             Console.Clear();
             Random rnd = new Random();
 
+
+
             //// 21/12/2026
 
+            //Group group = new();
+            //foreach (Student item in group)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //group.Sort();
+            ////group.Sort(new DateComparer());
+            ////group.Sort(new StudentCardComparer());
+
+            //Console.WriteLine();
+            //foreach (Student item in group)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+
+            //Device[] devices =
+            //{
+            //    new Kettle("Bosch", "White", 2, 90, 1.7),
+            //    new Microwave("Samsung", "Black", 1.2, 65, 2.45),
+            //    new Car("Toyota", "Red", 110, 35, 200),
+            //    new Steamboat("Ocean", "Blue", 500, 40, 150)
+            //};
+
+            //foreach (Device device in devices)
+            //{
+            //    device.Show();
+            //    device.Sound();
+            //    device.Desc();
+            //    Console.WriteLine();
+            //}
 
 
             //// 16/12/2026

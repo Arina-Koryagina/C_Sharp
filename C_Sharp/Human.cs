@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Text;
 
@@ -20,7 +21,7 @@ namespace C_Sharp
         }
     }
 
-    class Employee : Human
+    class Employee : Human, IWorker
     {
         new int id;
         int salary;
@@ -29,10 +30,17 @@ namespace C_Sharp
             this.salary = salary;
         }
 
+        public bool IsWork { get; set; }
+
         public void Print()
         {
             base.Print();
             Console.WriteLine($"Salary: {salary}");
+        }
+
+        public void Work()
+        {
+            Console.WriteLine("I'm work");
         }
     }
 }
