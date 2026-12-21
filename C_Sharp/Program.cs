@@ -67,16 +67,45 @@ namespace C_Sharp
             Console.Clear();
             Random rnd = new Random();
 
+            //// 21/12/2026
+
+
+
+            //// 16/12/2026
+
+            //       Passport pass  = new Passport{ FullName = "Корягіна Аріна Андріївна", LatinName = "Koryagina Arina", DateOfBirth = new DateOnly(2010, 7, 24), Sex = sex.F, Nationality = "Ukraine" };
+            //     UAPassport pass2 = new UAPassport(pass) { Number = 42, DateOfIssue = new DateOnly(2025, 3, 13), DateOfExpiry = new DateOnly(2029, 3, 13), Authority = 4812};
+            //ForeignPassport pass3 = new ForeignPassport(pass) { Country = "Ukraine", Number = "GL42", DateOfIssue = new DateOnly(2025, 3, 13), DateOfExpiry = new DateOnly(2029, 3, 13), Authority = 4810 };
+
+            //pass2.Print(); Console.WriteLine();
+            //pass3.Print(); Console.WriteLine();
+
+            //pass3.AddVisa(new Visa(pass3) { VisaNumber = 123 });
+            //pass3.Print();
+
+            //Human h = new Human(1, "Gerard Way");
+            ////h.Print();
+            //Employee e = new Employee(2, "Brian Molko", 2000);
+            ////e.Print();
+
+            //Human[] hh = { h, e };
+            //foreach (var item in hh)
+            //{
+            //    item.Print();
+            //}
+
+            //List<object> l = [ new Point { X = 2, Y = 3 }, h ];
+
             //// 14/12/2026
 
-            Apple a1 = new Apple { Color = "red", Weight = 10 };
-            Apple a2 = new Apple { Color = "green", Weight = 20 };
-            Kompot k = a1 + a2;
-            Apple a3 = new Apple { Color = "yellow", Weight = 15 };
-            k += a3;
-            k += new Ingridient { Name = "Sugar", Weight = 300 };
-            k += new Ingridient { Name = "Water", Weight = 1000 };
-            k.Print();
+            //Apple a1 = new Apple { Color = "red", Weight = 10 };
+            //Apple a2 = new Apple { Color = "green", Weight = 20 };
+            //Kompot k = a1 + a2;
+            //Apple a3 = new Apple { Color = "yellow", Weight = 15 };
+            //k += a3;
+            //k += new Ingridient { Name = "Sugar", Weight = 300 };
+            //k += new Ingridient { Name = "Water", Weight = 1000 };
+            //k.Print();
 
             //Matrix m = new Matrix(3, 4);
             //m.Input(1, 9);
