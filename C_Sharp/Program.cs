@@ -16,7 +16,7 @@ namespace C_Sharp
             Console.WriteLine(arr[0]);
             Console.WriteLine(a);
             //arr[0] = 1000;
-            arr = new int[] { 7, 87, 98, 9, 0, 9, 8 };
+            arr = [7, 87, 98, 9, 0, 9, 8];
             a = 999;
             Console.WriteLine("--------");
             Console.WriteLine(arr[0]);
@@ -55,7 +55,7 @@ namespace C_Sharp
             }
         }
 
-        static void Main(string[] args)
+        static void Main()
         {
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding  = Encoding.UTF8;
@@ -66,7 +66,7 @@ namespace C_Sharp
             //Console.SetWindowSize(30, 15);
             //Console.SetBufferSize(30, 15);
             Console.Clear();
-            Random rnd = new Random();
+            Random rnd = new();
 
 
 
@@ -589,53 +589,53 @@ namespace C_Sharp
             //Console.Read();
         }
     }
-    class Song
-    {
-        // https://www.tinkercad.com/things/3TXFqL2yrrL-bodacious-duup?sharecode=qZlcqgnz7y0jqEQi3UgNOD-HMB7ZgpDnTMMsHq9TJUs
-        const int C = 261, D = 293, E = 329, F = 349, G = 392, A = 440, B = 493;
-        const int C1 = 523, D1 = 587, E1 = 660, F1 = 699, G1 = 784, A1 = 880, B1 = 932;
-        const int II = 500, III = 250, IV = 125, d = 100;
-        const int songOneSize = 54, songTwoSize = 161;
+    //class Song
+    //{
+    //    // https://www.tinkercad.com/things/3TXFqL2yrrL-bodacious-duup?sharecode=qZlcqgnz7y0jqEQi3UgNOD-HMB7ZgpDnTMMsHq9TJUs
+    //    const int C = 261, D = 293, E = 329, F = 349, G = 392, A = 440, B = 493;
+    //    const int C1 = 523, D1 = 587, E1 = 660, F1 = 699, G1 = 784, A1 = 880, B1 = 932;
+    //    const int II = 500, III = 250, IV = 125, d = 100;
+    //    const int songOneSize = 54, songTwoSize = 161;
     
-        static int[] songOne = {
-                B, B, A, G, D, D, D, G, B, A, A, A, G, A, B, B, B, B,
-                C1, C1, D1, D1, G, G, D, A, A, A, G, A, B, C1, B, A, G, D,
-                D, B, C1, D1, D1, G, G, B, C1, A, B, G, G, G, F, A, G, G
-            };
-        static int[] songTwo = {
-                C1, E1, G1, B, F1, D1, C1, E1, G1, B, F1, D1, C1, E1, G1, B, F1, D1, C1, E1, G1, B, F1, D1, C1, E1, G1, A1, F1, D1, C1, E1, G1,
-                A1, F1, D1, C1, E1, G1, A1, F1, D1, C1, E1, G1, A1, F1, D1, C1, B, C1, D, C1, A, F, C, F, A, C1, C1, B, C1, B, C1, D1, A,
-                C1, B, B, A, B, A, B, G, E, C, E, G, B, B, A, B, A, B, C1, D1, C1, B, G, B, A, F1, E1, F1, E1, F1, C1, A, F, A, C1, F1,
-                F1, E1, F1, E1, F1, G1, C1, E1, D1, D1, C1, D1, C1, D1, B, G, C1, B, C1, B, C1, A, F, B, A, B, A, B, G, E, F, G1, E1, A1, E1,
-                G1, E1, A1, G1, E1, A1, E1, G1, E1, F1, A1, F1, B1, F1, A1, F1, B1, F1, A1, F1, B1, F1, A1, G1, G1
-            };
-        static int[] songOneDur = {
-                IV, III, IV, III, III, III, IV, III, IV, III, III, IV, III, IV, III, III, III, IV,
-                IV, IV, IV, III, III, III, IV, III, IV, IV, IV, IV, III, IV, III, IV, III, III,
-                III, IV, III, IV, III, III, III, IV, III, IV, III, III, III, IV, III, IV, II, II
-            };
-        static int[] songTwoDur = {
-                III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III,
-                III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, IV, IV, IV, IV, III, III, III, III, III+d, IV, II+d, IV, IV, IV, IV, III, III+d, IV,
-                III, III, IV, IV, IV, IV, III, III, III, III, III, IV, II+d, IV, IV, IV, IV, IV, IV, IV, IV, IV, IV, III, II, IV, IV, IV, IV, III, III, III, III+d, IV, II+d,
-                IV, IV, IV, IV, III, III+d, IV, III, III, IV, IV, IV, IV, III, III, III, IV, IV, IV, IV, III, III, III, IV, IV, IV, IV, III, III, III, II+d, II, III, II, III,
-                II, III, II+d, II, III, II, III, II, III, II+d, II, III, II, III, II, III, II+d, III, II, III, II, III, II, III, II+d
-            };
-    public
-        static void PlaySong()
-        {
-            for (int i = 0; i < songOneSize; i++) //Flower of Scotland
-            {
-                int duration = songOneDur[i] * 2;
+    //    static int[] songOne = {
+    //            B, B, A, G, D, D, D, G, B, A, A, A, G, A, B, B, B, B,
+    //            C1, C1, D1, D1, G, G, D, A, A, A, G, A, B, C1, B, A, G, D,
+    //            D, B, C1, D1, D1, G, G, B, C1, A, B, G, G, G, F, A, G, G
+    //        };
+    //    static int[] songTwo = {
+    //            C1, E1, G1, B, F1, D1, C1, E1, G1, B, F1, D1, C1, E1, G1, B, F1, D1, C1, E1, G1, B, F1, D1, C1, E1, G1, A1, F1, D1, C1, E1, G1,
+    //            A1, F1, D1, C1, E1, G1, A1, F1, D1, C1, E1, G1, A1, F1, D1, C1, B, C1, D, C1, A, F, C, F, A, C1, C1, B, C1, B, C1, D1, A,
+    //            C1, B, B, A, B, A, B, G, E, C, E, G, B, B, A, B, A, B, C1, D1, C1, B, G, B, A, F1, E1, F1, E1, F1, C1, A, F, A, C1, F1,
+    //            F1, E1, F1, E1, F1, G1, C1, E1, D1, D1, C1, D1, C1, D1, B, G, C1, B, C1, B, C1, A, F, B, A, B, A, B, G, E, F, G1, E1, A1, E1,
+    //            G1, E1, A1, G1, E1, A1, E1, G1, E1, F1, A1, F1, B1, F1, A1, F1, B1, F1, A1, F1, B1, F1, A1, G1, G1
+    //        };
+    //    static int[] songOneDur = {
+    //            IV, III, IV, III, III, III, IV, III, IV, III, III, IV, III, IV, III, III, III, IV,
+    //            IV, IV, IV, III, III, III, IV, III, IV, IV, IV, IV, III, IV, III, IV, III, III,
+    //            III, IV, III, IV, III, III, III, IV, III, IV, III, III, III, IV, III, IV, II, II
+    //        };
+    //    static int[] songTwoDur = {
+    //            III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III,
+    //            III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, III+d, IV, III, IV, IV, IV, IV, III, III, III, III, III+d, IV, II+d, IV, IV, IV, IV, III, III+d, IV,
+    //            III, III, IV, IV, IV, IV, III, III, III, III, III, IV, II+d, IV, IV, IV, IV, IV, IV, IV, IV, IV, IV, III, II, IV, IV, IV, IV, III, III, III, III+d, IV, II+d,
+    //            IV, IV, IV, IV, III, III+d, IV, III, III, IV, IV, IV, IV, III, III, III, IV, IV, IV, IV, III, III, III, IV, IV, IV, IV, III, III, III, II+d, II, III, II, III,
+    //            II, III, II+d, II, III, II, III, II, III, II+d, II, III, II, III, II, III, II+d, III, II, III, II, III, II, III, II+d
+    //        };
+    //public
+    //    static void PlaySong()
+    //    {
+    //        for (int i = 0; i < songOneSize; i++) //Flower of Scotland
+    //        {
+    //            int duration = songOneDur[i] * 2;
     
-                Console.Beep(songOne[i], duration);
-            }
-            for (int i = 0; i < songTwoSize; i++) //Good Omens
-            {
-                int duration = songTwoDur[i] * 2;
+    //            Console.Beep(songOne[i], duration);
+    //        }
+    //        for (int i = 0; i < songTwoSize; i++) //Good Omens
+    //        {
+    //            int duration = songTwoDur[i] * 2;
     
-                Console.Beep(songTwo[i], duration);
-            }
-        }
-    }
+    //            Console.Beep(songTwo[i], duration);
+    //        }
+    //    }
+    //}
 }
