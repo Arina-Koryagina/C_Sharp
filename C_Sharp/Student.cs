@@ -19,7 +19,7 @@ namespace C_Sharp
             if (obj is StudentCard && obj != null)
             {
                 StudentCard? s = obj! as StudentCard;
-                return $"{Series}{Number}".CompareTo($"{s.Series}{s.Number}");
+                return $"{Series}{Number}".CompareTo($"{s!.Series}{s.Number}");
             }
             throw new NotImplementedException();
         }
@@ -43,7 +43,7 @@ namespace C_Sharp
             if (obj is Student && obj != null)
             {
                 Student? s = obj! as Student;
-                return $"{FirstName}{LastName}".CompareTo($"{s.FirstName}{s.LastName}");
+                return $"{FirstName}{LastName}".CompareTo($"{s!.FirstName}{s.LastName}");
             }
             throw new NotImplementedException();
         }
@@ -51,7 +51,7 @@ namespace C_Sharp
 
     class Group : IEnumerable
     {
-        Student[] students;
+        private readonly Student[] students;
         public Group()
         {
             students = [
@@ -116,9 +116,9 @@ namespace C_Sharp
         {
             if ((x is Student && x != null) && (y is Student && y != null))
             {
-                Student? s1 = x! as Student;
-                Student? s2 = y! as Student;
-                return s1.BirthDay.CompareTo(s2.BirthDay);
+                Student? s1 = x as Student;
+                Student? s2 = y as Student;
+                return s1!.BirthDay.CompareTo(s2!.BirthDay);
             }
             throw new NotImplementedException();
         }
@@ -130,9 +130,9 @@ namespace C_Sharp
         {
             if ((x is Student && x != null) && (y is Student && y != null))
             {
-                Student? s1 = x! as Student;
-                Student? s2 = y! as Student;
-                return s1.StudentCard.CompareTo(s2.StudentCard);
+                Student? s1 = x as Student;
+                Student? s2 = y as Student;
+                return s1!.StudentCard!.CompareTo(s2!.StudentCard);
             }
             throw new NotImplementedException();
         }
