@@ -6,100 +6,80 @@ namespace C_Sharp
 {
     interface IPart
     {
-        public void Build();
-        public bool IsBuilt();
+        string GetName();
+        void Build();
+        bool IsBuilt();
     }
 
     class Basement : IPart
     {
         bool Built = false;
 
+        public string GetName() => "Basement";
+
         public void Build()
         {
             Built = true;
         }
 
-        public bool IsBuilt()
-        {
-            return Built;
-        }
+        public bool IsBuilt() => Built;
     }
     class Wall : IPart
     {
         bool Built = false;
 
+        public string GetName() => "Wall";
+
         public void Build()
         {
             Built = true;
         }
 
-        public bool IsBuilt()
-        {
-            return Built;
-        }
+        public bool IsBuilt() => Built;
     }
     class Door : IPart
     {
         bool Built = false;
 
+        public string GetName() => "Door";
+
         public void Build()
         {
             Built = true;
         }
 
-        public bool IsBuilt()
-        {
-            return Built;
-        }
+        public bool IsBuilt() => Built;
     }
     class Window : IPart
     {
         bool Built = false;
 
+        public string GetName() => "Window";
+
         public void Build()
         {
             Built = true;
         }
 
-        public bool IsBuilt()
-        {
-            return Built;
-        }
+        public bool IsBuilt() => Built;
     }
     class Roof : IPart
     {
         bool Built = false;
+        public string GetName() => "Roof";
 
         public void Build()
         {
             Built = true;
         }
 
-        public bool IsBuilt()
-        {
-            return Built;
-        }
+        public bool IsBuilt() => Built;
     }
 
-    class House
+    class House(params IPart[] _parts)
     {
-        public enum Part { Basement = 0, Wall = 1, Door = 5, Window = 6, Roof = 10 };
-        public List<IPart> parts;
+        public List<IPart> parts = [.. _parts];
         public bool Completed = false;
-        public House()
-        {
-            parts = [new Basement()];
-            for (int i = 0; i < 4; i++)
-            {
-                parts.Add(new Wall());
-            }
-            parts.Add(new Door());
-            for (int i = 0; i < 4; i++)
-            {
-                parts.Add(new Window());
-            }
-            parts.Add(new Roof());
-        }
     }
 
     interface IWorker
@@ -136,18 +116,10 @@ namespace C_Sharp
                 if (house.parts[i].IsBuilt())
                 {
                     count++;
-                    switch (i)
-                    {
-                        case 0: Console.WriteLine("Basement"); break;
-                        case 1: case 2: case 3: case 4: Console.WriteLine("Wall"); break;
-                        case 5: Console.WriteLine("Door"); break;
-                        case 6: case 7: case 8: case 9: Console.WriteLine("Window"); break;
-                        case 10: Console.WriteLine("Roof"); break;
-                        default: break;
-                    }
+                    Console.WriteLine(house.parts[i].GetName());
                 }
             }
-            Console.Write($"That is {count * 100/house.parts.Count}%\n");
+            Console.Write($"That is {count * 100/house.parts.Count}%\n\n");
         }
     }
 
@@ -163,18 +135,16 @@ namespace C_Sharp
             }
         }
 
-        public void Work()
+        public void Work(House house)
         {
-            House h = new();
-
-            while (!h.Completed)
+            Random rnd = new();
+            while (!house.Completed)
             {
-                for (int i = 0; i < brigade.Count; i++)
-                {
-                    brigade[i].Work(h);
-                    if (h.Completed) return;
-                }
+                int i = rnd.Next(brigade.Count);
+                brigade[i].Work(house);
             }
+            Console.WriteLine("---------------");
+            brigade[0].Work(house);
         }
     }
 }

@@ -10,55 +10,10 @@ namespace C_Sharp
 {
     internal class Program
     {
-        static void MyFunc(ref int[] arr, ref int a, out int b)
-        {
-            Console.WriteLine("In Func");
-            Console.WriteLine(arr[0]);
-            Console.WriteLine(a);
-            //arr[0] = 1000;
-            arr = [7, 87, 98, 9, 0, 9, 8];
-            a = 999;
-            Console.WriteLine("--------");
-            Console.WriteLine(arr[0]);
-            Console.WriteLine(a);
-
-            b = 555;
-        }
-
-        static int GetSum(params int[] arr)
-        {
-            int s = 0;
-            for (int i = 0; i < arr.Length; i++)
-            {
-                s += arr[i];
-            }
-
-            return s;
-        }
-
-        static void F1()
-        {
-            F2();
-        }
-
-        static void F2()
-        {
-            try
-            {
-                int a = Convert.ToInt32(Console.ReadLine());
-                int b = Convert.ToInt32(Console.ReadLine());
-                Console.WriteLine(a / b);
-            }
-            catch (Exception ex)
-            {
-                throw new DivideByZeroException("Div by zero is not allowed", ex);
-            }
-        }
-
         static void Main()
         {
             Console.OutputEncoding = Encoding.UTF8;
-            Console.InputEncoding  = Encoding.UTF8;
+            Console.InputEncoding = Encoding.UTF8;
             Console.Title = "C#";
 
             //Console.ForegroundColor = ConsoleColor.Yellow;
@@ -70,8 +25,14 @@ namespace C_Sharp
 
             //// 23/12/2026
 
-            Team t = new(5);
-            t.Work();
+            Team t = new(3);
+            House h = new(
+                new Basement(),
+                new Wall(), new Wall(), new Wall(), new Wall(),
+                new Door(),
+                new Window(), new Window(), new Window(), new Window(),
+                new Roof());
+            t.Work(h);
 
             //Group group = new();
             //foreach (Student item in group)
@@ -626,6 +587,52 @@ namespace C_Sharp
             //Console.Read();
         }
     }
+
+    //static void MyFunc(ref int[] arr, ref int a, out int b)
+    //{
+    //    Console.WriteLine("In Func");
+    //    Console.WriteLine(arr[0]);
+    //    Console.WriteLine(a);
+    //    //arr[0] = 1000;
+    //    arr = [7, 87, 98, 9, 0, 9, 8];
+    //    a = 999;
+    //    Console.WriteLine("--------");
+    //    Console.WriteLine(arr[0]);
+    //    Console.WriteLine(a);
+
+    //    b = 555;
+    //}
+
+    //static int GetSum(params int[] arr)
+    //{
+    //    int s = 0;
+    //    for (int i = 0; i < arr.Length; i++)
+    //    {
+    //        s += arr[i];
+    //    }
+
+    //    return s;
+    //}
+
+    //static void F1()
+    //{
+    //    F2();
+    //}
+
+    //static void F2()
+    //{
+    //    try
+    //    {
+    //        int a = Convert.ToInt32(Console.ReadLine());
+    //        int b = Convert.ToInt32(Console.ReadLine());
+    //        Console.WriteLine(a / b);
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        throw new DivideByZeroException("Div by zero is not allowed", ex);
+    //    }
+    //}
+
     //class Song
     //{
     //    // https://www.tinkercad.com/things/3TXFqL2yrrL-bodacious-duup?sharecode=qZlcqgnz7y0jqEQi3UgNOD-HMB7ZgpDnTMMsHq9TJUs
@@ -633,7 +640,7 @@ namespace C_Sharp
     //    const int C1 = 523, D1 = 587, E1 = 660, F1 = 699, G1 = 784, A1 = 880, B1 = 932;
     //    const int II = 500, III = 250, IV = 125, d = 100;
     //    const int songOneSize = 54, songTwoSize = 161;
-    
+
     //    static int[] songOne = {
     //            B, B, A, G, D, D, D, G, B, A, A, A, G, A, B, B, B, B,
     //            C1, C1, D1, D1, G, G, D, A, A, A, G, A, B, C1, B, A, G, D,
@@ -664,13 +671,13 @@ namespace C_Sharp
     //        for (int i = 0; i < songOneSize; i++) //Flower of Scotland
     //        {
     //            int duration = songOneDur[i] * 2;
-    
+
     //            Console.Beep(songOne[i], duration);
     //        }
     //        for (int i = 0; i < songTwoSize; i++) //Good Omens
     //        {
     //            int duration = songTwoDur[i] * 2;
-    
+
     //            Console.Beep(songTwo[i], duration);
     //        }
     //    }
