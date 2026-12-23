@@ -7,61 +7,17 @@ namespace Homework
     {
         static void Main()
         {
-            Course One = new() { Name = "Maths", Duration = 90 };
-            OnlineCourse Two = new() { Name = "Physics", Duration = 120, Platform = "Vseosvita" };
+            Book a = new() { Name = "1984", Pages = 328 };
+            Book b = new() { Name = "Good Omens", Pages = 405 };
+            Book c = new() { Name = "Hamlet", Pages = 160 };
 
-            Console.WriteLine(One);
-            Console.WriteLine(Two);
+            ReadingList list = new(a, b);
 
+            list += c;
+            list -= b;
 
-            List<Product> products = new()
-            {
-                new Electronics { Name = "Laptop", Price = 1252.5 },
-                new Furniture   { Name = "Closet", Price = 203.0 }
-            };
-
-            foreach (Product product in products)
-            {
-                Console.WriteLine($"{product.Name}: {product.CalculateDiscount():F2}");
-            }
-
-            Document[] documents =
-            {
-                new Report
-                {
-                    Title = "Monthly report",
-                    Author = "Stefan",
-                    Content = "Sales increased"
-                },
-                new Invoice
-                {
-                    Title = "Invoice #001",
-                    Author = "Gerard",
-                    Customer = "Michael",
-                    Product = "Laptop",
-                    Price = 2500
-                },
-                new Invoice
-                {
-                    Title = "Invoice #002",
-                    Author = "Brian",
-                    Product = "PS5"
-                }
-            };
-
-            foreach (Document doc in documents)
-            {
-                try
-                {
-                    doc.Print();
-                }
-                catch (InvoiceException ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-
-                Console.WriteLine();
-            }
+            Console.WriteLine(list.Contains(a));
+            Console.WriteLine(list[0].Name);
         }
     }
 }
