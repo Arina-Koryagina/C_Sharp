@@ -66,9 +66,46 @@ namespace C_Sharp
             //Console.SetWindowSize(30, 15);
             //Console.SetBufferSize(30, 15);
             Console.Clear();
-            Random rnd = new();
+            //Random rnd = new();
 
+            //// 23/12/2026
 
+            Team t = new(5);
+            t.Work();
+
+            //Group group = new();
+            //foreach (Student item in group)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //group.Sort(Student.FromBirthDay);
+
+            //Console.WriteLine();
+            //foreach (Student item in group)
+            //{
+            //    Console.WriteLine(item);
+            //}
+
+            //Student s = new()
+            //{
+            //    FirstName = "Gerard",
+            //    LastName = "Way",
+            //    BirthDay = new DateOnly(1977, 4, 9),
+            //    StudentCard = new StudentCard
+            //    {
+            //        Series = "AB",
+            //        Number = 123456
+            //    }
+            //};
+
+            //Console.WriteLine(s);
+            //Student copy = (Student)s.Clone();
+            //Console.WriteLine(copy);
+            //s.StudentCard.Series = "XX";
+            //Console.WriteLine();
+            //Console.WriteLine(s);
+            //Console.WriteLine(copy);
 
             //// 21/12/2026
 

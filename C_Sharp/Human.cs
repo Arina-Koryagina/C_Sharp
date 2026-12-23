@@ -5,15 +5,10 @@ using System.Text;
 
 namespace C_Sharp
 {
-    internal class Human
+    internal class Human(int id, string name)
     {
-        int id;
-        protected string? name;
-        public Human (int id, string name)
-        {
-            this.id = id;
-            this.name = name;
-        }
+        readonly int id = id;
+        protected string? name = name;
 
         public void Print()
         {
@@ -21,18 +16,13 @@ namespace C_Sharp
         }
     }
 
-    class Employee : Human, IWorker
+    class Employee(int id, string name, int salary) : Human(id, name)//, IWorker
     {
-        new int id;
-        int salary;
-        public Employee(int id, string name, int salary) : base(id, name)
-        {
-            this.salary = salary;
-        }
+        readonly int salary = salary;
 
         public bool IsWork { get; set; }
 
-        public void Print()
+        public new void Print()
         {
             base.Print();
             Console.WriteLine($"Salary: {salary}");

@@ -7,11 +7,11 @@ namespace C_Sharp
     public enum sex { M, F }
     internal class Passport
     {
-        public string FullName { get; set; }
-        public string LatinName { get; set; }
+        public string? FullName { get; set; }
+        public string? LatinName { get; set; }
         public DateOnly DateOfBirth { get; set; }
         public sex Sex { get; set; }
-        public string Nationality { get; set; }
+        public string? Nationality { get; set; }
 
         public Passport() { }
 
@@ -33,15 +33,14 @@ namespace C_Sharp
         }
     }
 
-    internal class UAPassport: Passport
+    internal class UAPassport(Passport pass) : Passport(pass)
     {
         public required int Number { get; set; }
         public DateOnly DateOfIssue { get; set; }
         public DateOnly DateOfExpiry { get; set; }
         public int Authority { get; set; }
-        public UAPassport(Passport pass) : base(pass) {}
 
-        public void Print()
+        public new void Print()
         {
             Console.WriteLine($"Паспорт громадянина України\n{Number}");
             base.Print();
@@ -54,15 +53,15 @@ namespace C_Sharp
     class ForeignPassport : Passport
     {
         public required string Number { get; set; }
-        public string Country { get; set; }
+        public string? Country { get; set; }
         public DateOnly DateOfIssue { get; set; }
         public DateOnly DateOfExpiry { get; set; }
         public int Authority { get; set; }
-        List<Visa> Visas;
+        readonly List<Visa> Visas;
 
         public ForeignPassport(Passport pass) : base(pass)
         {
-            Visas = new List<Visa>();
+            Visas = [];
         }
         public ForeignPassport(Passport pass, List<Visa> visas) : base(pass)
         {
@@ -74,7 +73,7 @@ namespace C_Sharp
             Visas.Add(visa);
         }
 
-        public void Print()
+        public new void Print()
         {
             Console.WriteLine($"International Passport\n{Number}\n{Country}");
             base.Print();
@@ -89,22 +88,17 @@ namespace C_Sharp
         }
     }
 
-    class Visa
+    class Visa(ForeignPassport pass)
     {
         public enum VisaType { A, C, D }
 
         public required int VisaNumber { get; set; }
-        public string PassNumber { get; set; }
+        public string? PassNumber { get; set; } = pass.Number;
         public VisaType Type { get; set; }
-        public string Destination { get; set; }
+        public string? Destination { get; set; }
         public int Duration { get; set; }
         public DateOnly DateOfIssue { get; set; }
         public DateOnly DateOfExpiry { get; set; }
-
-        public Visa(ForeignPassport pass)
-        {
-            PassNumber = pass.Number;
-        }
 
         public void Print()
         {

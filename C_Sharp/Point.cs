@@ -25,10 +25,10 @@ namespace C_Sharp
             }
 		}
 		string code;
-        public string Code { get; set; }
+        public string? Code { get; set; }
         string[] districts;
 
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         public City()
 		{
@@ -36,7 +36,7 @@ namespace C_Sharp
 			country = "Ukraine";
 			population = 400000;
 			code = "0512";
-			districts = new string[] { "Inhulskiy", "Centralniy", "Korabelniy", "Zavodskiy" };
+			districts = ["Inhulskiy", "Centralniy", "Korabelniy", "Zavodskiy"];
 		}
 
 		public City(string name, string country, int population, string code, params string[] districts)
@@ -104,18 +104,12 @@ namespace C_Sharp
 		}
 	}
 
-	struct Point
-	{
-		public int X;
-		public int Y;
+	struct Point(int x, int y)
+    {
+		public int X = x;
+		public int Y = y;
 
-		public Point(int x, int y)
-		{
-			X = x;
-			Y = y;
-		}
-
-		public void Print()
+        public readonly void Print()
 		{
 			Console.WriteLine($"({X}; {Y})");
 		}
@@ -167,10 +161,10 @@ namespace C_Sharp
 			return p.X == 0 && p.Y == 0;
 		}
 
-		public static Point operator &(Point p1, Point p2)
-		{
-			return new Point { X = 0, Y = 0 };
-		}
+		//public static Point operator &(Point p1, Point p2)
+		//{
+		//	return new Point { X = 0, Y = 0 };
+		//}
 
 		public static /*explicit*/ implicit operator float (Point p)
 		{

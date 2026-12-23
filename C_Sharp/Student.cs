@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections;
 using System.Text;
+using System.Xml.XPath;
 
 namespace C_Sharp
 {
@@ -25,13 +26,50 @@ namespace C_Sharp
         }
     }
 
-    public class Student : IComparable
+    class DateComparer : IComparer
+    {
+        int IComparer.Compare(object? x, object? y)
+        {
+            if ((x is Student && x != null) && (y is Student && y != null))
+            {
+                Student? s1 = x as Student;
+                Student? s2 = y as Student;
+                return s1!.BirthDay.CompareTo(s2!.BirthDay);
+            }
+            throw new NotImplementedException();
+        }
+    }
+
+    class StudentCardComparer : IComparer
+    {
+        int IComparer.Compare(object? x, object? y)
+        {
+            if ((x is Student && x != null) && (y is Student && y != null))
+            {
+                Student? s1 = x as Student;
+                Student? s2 = y as Student;
+                return s1!.StudentCard!.CompareTo(s2!.StudentCard);
+            }
+            throw new NotImplementedException();
+        }
+    }
+
+    public class Student : IComparable, ICloneable
     {
         public string? FirstName { get; set; }
         public string? LastName { get; set; }
         public DateOnly BirthDay { get; set; }
 
         public StudentCard? StudentCard { get; set; }
+
+        static public IComparer FromBirthDay { get => new DateComparer(); }
+
+        public object Clone()
+        {
+            Student result = (Student)this.MemberwiseClone();
+            result.StudentCard = new(){ Series = StudentCard!.Series, Number = StudentCard.Number };
+            return result;
+        }
 
         public override string ToString()
         {
@@ -107,34 +145,6 @@ namespace C_Sharp
         IEnumerator IEnumerable.GetEnumerator()
         {
             return students.GetEnumerator();
-        }
-    }
-
-    class DateComparer : IComparer
-    {
-        int IComparer.Compare(object? x, object? y)
-        {
-            if ((x is Student && x != null) && (y is Student && y != null))
-            {
-                Student? s1 = x as Student;
-                Student? s2 = y as Student;
-                return s1!.BirthDay.CompareTo(s2!.BirthDay);
-            }
-            throw new NotImplementedException();
-        }
-    }
-
-    class StudentCardComparer : IComparer
-    {
-        int IComparer.Compare(object? x, object? y)
-        {
-            if ((x is Student && x != null) && (y is Student && y != null))
-            {
-                Student? s1 = x as Student;
-                Student? s2 = y as Student;
-                return s1!.StudentCard!.CompareTo(s2!.StudentCard);
-            }
-            throw new NotImplementedException();
         }
     }
 

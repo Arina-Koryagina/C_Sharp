@@ -4,10 +4,10 @@ using System.Text;
 
 namespace C_Sharp
 {
-    internal interface IWorker
-    {
-        void Work();
+    //internal interface IWorker
+    //{
+    //    void Work();
 
-        bool IsWork { get; set; }
-    }
+    //    bool IsWork { get; set; }
+    //}
 }
